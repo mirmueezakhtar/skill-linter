@@ -228,7 +228,10 @@ function checkUnused(source, folder, add) {
         const lost = readdirSync(dir, { withFileTypes: true })
             .filter((f) => f.isFile() && !f.name.startsWith(".") && !/^__init__|^LICENSE/i.test(f.name))
             .map((f) => f.name)
-            .filter((n) => !source.includes(n.replace(/\.\w+$/, "")));
+            .filter((n) => {
+            const stem = n.replace(/\.\w+$/, "");
+            return !source.includes(stem.length > 3 ? stem : n); // "a" from a.md is in every text
+        });
         if (lost.length)
             add("unused-file", 1, `never mentioned in ${sub}/: ${lost.slice(0, 5).join(", ")}${lost.length > 5 ? ` and ${lost.length - 5} more` : ""}`);
     }

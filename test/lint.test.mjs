@@ -86,6 +86,7 @@ test("links", () => {
   assert.deepEqual(rules(skill(front, "See [b](references/b.md)\n")), ["broken-link"]);
   assert.deepEqual(rules(skill(front, "```md\n[b](nope.md)\n```\n")), []);
   assert.deepEqual(rules(skill(front, "Nothing\n", "my-skill", files)), ["unused-file", "unused-file"]);
+  assert.deepEqual(rules(skill(front, "More is in references/ and scripts/ if needed.\n", "my-skill", files)), []);
 });
 
 test("invisible text is found and fixed, emoji are left alone", () => {
