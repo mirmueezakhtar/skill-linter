@@ -1,0 +1,38 @@
+{
+  "name": "skill-linter",
+  "version": "1.0.0",
+  "description": "Linter for Agent Skills (SKILL.md) and agent instruction files like AGENTS.md and CLAUDE.md",
+  "type": "module",
+  "bin": {
+    "skill-linter": "dist/cli.js"
+  },
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test \"test/*.test.mjs\""
+  },
+  "keywords": [
+    "agent-skills",
+    "claude",
+    "agents-md",
+    "cursor",
+    "linter"
+  ],
+  "author": "Mir Mueez Akhtar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mirmueezakhtar/skill-linter.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
